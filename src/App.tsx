@@ -123,7 +123,8 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 function LiquidMetal({ className = "", theme }: { className?: string; theme: ThemeMode }) {
   return (
     <motion.div
-      className={`absolute rounded-full blur-3xl ${theme === "dark" ? "bg-[#9e7651]/12" : "bg-[#cab8a2]/30"} ${className}`}
+      aria-hidden="true"
+      className={`pointer-events-none absolute rounded-full blur-3xl ${theme === "dark" ? "bg-[#9e7651]/12" : "bg-[#cab8a2]/30"} ${className}`}
       animate={{ scale: [1, 1.18, 1], x: [0, 22, -10, 0], y: [0, -24, 10, 0], opacity: [0.25, 0.45, 0.3] }}
       transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
     />
@@ -360,7 +361,7 @@ function HomePage() {
               scrollToId("contact");
             }}
           >
-            Enquire
+            Enquire about availability
           </motion.a>
           <button
             onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
@@ -406,7 +407,7 @@ function HomePage() {
               transition={{ duration: 1.2, delay: 0.2, ease: easeExpo }}
               className={`mt-6 max-w-xl text-sm leading-7 md:text-base ${subTextSoft}`}
             >
-              A home, considered with the same care as a hotel.
+              A home shaped around you. Personally led, from design to build.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.3, ease: easeExpo }} className="mt-10 flex flex-wrap gap-4">
               <a
@@ -416,7 +417,7 @@ function HomePage() {
                   scrollToId("contact");
                 }}
               >
-                <MagneticButton filled theme={theme}>Enquire</MagneticButton>
+                <MagneticButton filled theme={theme}>Enquire about availability</MagneticButton>
               </a>
               <a
                 href="#sunway-artessa"
@@ -532,13 +533,13 @@ function HomePage() {
         <div className="mx-auto max-w-[72rem] grid gap-10 md:grid-cols-12 items-center">
           <div className="md:col-span-7">
             <p className={`text-base md:text-lg leading-8 ${theme === "dark" ? "text-[#cfc7bc]" : "text-[#3e3832]"}`}>
-              Soap Studios is a boutique interior design practice led by Jayden Choo, working on a deliberately limited number of projects each year — residential, commercial, and hospitality.
+              Your space deserves time, care and a clear point of view. At Soap Studios, founder Jayden Choo personally leads your project from design to build, with a deliberately limited number of projects each year.
             </p>
             <p className={`mt-6 text-sm md:text-base leading-8 ${theme === "dark" ? "text-[#a8a29b]" : "text-[#5a534c]"}`}>
-              Every project begins with understanding how a space is actually lived in — the routines, the rituals, the things that matter. From there, every decision is made with care: materials chosen for how they age, lighting designed for how it feels at ten in the morning and ten at night, furniture selected for comfort first.
+              We begin with you: how you live, what matters to you and what you want your space to become. From the first conversation to the final details, you can expect considered guidance and personal attention.
             </p>
             <p className={`mt-6 text-sm md:text-base leading-8 ${theme === "dark" ? "text-[#a8a29b]" : "text-[#5a534c]"}`}>
-              The result is interiors that are calm, considered, and deeply personal — spaces that improve with living.
+              Your investment is guided by lasting value: thoughtful planning, considered materials and careful execution. Where appropriate, we can plan the work in phases, with a clear scope for each stage.
             </p>
           </div>
 
@@ -560,31 +561,29 @@ function HomePage() {
           <div className="md:col-span-7">
             <SectionLabel theme={theme}>Contact</SectionLabel>
             <Reveal>
-              <h2 className="mt-5 max-w-[90vw] md:max-w-4xl pr-4 md:pr-0 text-5xl sm:text-6xl font-semibold leading-[1] tracking-[-0.03em] md:text-7xl lg:text-8xl">Start.</h2>
+              <h2 className="mt-5 max-w-[90vw] md:max-w-4xl pr-4 md:pr-0 text-5xl sm:text-6xl font-semibold leading-[1] tracking-[-0.03em] md:text-7xl lg:text-8xl">A personal beginning.</h2>
             </Reveal>
           </div>
           <div className="md:col-span-5 md:pt-6">
             <Reveal delay={0.06}>
               <p className={`max-w-md text-sm leading-7 md:text-base ${subText}`}>
-                Every project begins with a brief. Fill yours in before we meet — it takes under ten minutes and shapes everything that follows.
+                Tell us a little about your property and what you have in mind. We’ll be in touch personally to explore the next step.
               </p>
             </Reveal>
             <div className="mt-10 grid gap-6 max-w-md">
   <p className={`text-[10px] uppercase tracking-[0.34em] ${isDark ? "text-[#6f6a63]" : "text-[#6b645c]"}`}>
-    We take on a limited number of projects each year.
+    Fewer projects. Greater attention.
   </p>
   
   <a
-    href="/brief.html"
-    target="_blank"
-    rel="noopener noreferrer"
+    href="/enquiry.html"
     className={`inline-block w-fit rounded-full px-6 py-3 text-[11px] uppercase tracking-[0.32em] transition ${
       isDark
         ? "bg-gradient-to-b from-[#f2ede6] to-[#d6cec2] text-black hover:shadow-[0_0_24px_rgba(242,237,230,0.12)]"
         : "bg-gradient-to-b from-[#2a2622] to-[#171411] text-[#f3ede3] shadow-[0_10px_26px_rgba(0,0,0,0.18)]"
     }`}
   >
-    Start your brief →
+    Enquire about availability
   </a>
   <p className={`text-[10px] leading-6 uppercase tracking-[0.22em] ${isDark ? "text-[#6f6a63]" : "text-[#6b645c]"}`}>
     Or reach us directly at<br />
