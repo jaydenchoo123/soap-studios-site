@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/((?!media|brief\\.html|assets).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!media|brief\\.html|enquiry\\.html|enquiry\\.js|enquiry-transport\\.js|enquiry-config\\.js|assets).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

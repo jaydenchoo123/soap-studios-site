@@ -1,610 +1,77 @@
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { MotionConfig, motion } from "framer-motion";
 import AlixResidence from "./AlixResidence";
 import SunwayArtessa from "./SunwayArtessa";
+import "./studio.css";
 
-type ThemeMode = "dark" | "light";
-const easeExpo: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const project1Hero = "/media/project1-hero.jpg";
-const project1Angle = "/media/project1-angle.jpg";
-const project1Lifestyle = "/media/project1-lifestyle.jpg";
-const project1Detail = "/media/project1-detail.jpg";
-
-const project2Hero = "/media/project2-hero.jpg";
-const project2Narrative = "/media/project2-narrative.jpg";
-const project2Detail1 = "/media/project2-detail1.jpg";
-const project2Detail2 = "/media/project2-detail2.jpg";
-const project2Detail3 = "/media/project2-detail3.jpg";
-const project2Detail4 = "/media/project2-detail4.jpg";
-const project2Detail5 = "/media/project2-detail5.jpg";
-
-const jaydenPortrait = "/media/jayden-portrait.jpg";
-
-function scrollToId(id: string, offset = 80) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
-  window.scrollTo({ top: y, behavior: "smooth" });
+const projects = [
+  { id: "sunway", name: "Sunway Artessa", image: "/media/project1-hero.jpg", description: "Walnut cabinetry, grey marble and a kitchen island at the centre of daily life.", details: [{ image: "/media/project1-detail1.jpg", caption: "Grey marble · kitchen island" }, { image: "/media/project1-detail3.jpg", caption: "Stone edge · upholstered seating" }] },
+  { id: "alix", name: "Alix Residence", image: "/media/project2-hero.jpg", description: "Green marble, soft upholstery and a sculptural pendant define the dining room.", details: [{ image: "/media/project2-detail3.jpg", caption: "Green marble · olive upholstery" }, { image: "/media/project2-detail4.jpg", caption: "Circular mirrors · reflected light" }] },
+];
+function Wordmark() {
+  return <span className="studio-wordmark"><strong>SOAP</strong><span>STUDIOS</span></span>;
 }
-
-function CursorFollower({ theme }: { theme: ThemeMode }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const smoothX = useSpring(x, { stiffness: 220, damping: 24, mass: 0.45 });
-  const smoothY = useSpring(y, { stiffness: 220, damping: 24, mass: 0.45 });
-  const [isPointer, setIsPointer] = useState(false);
-
+function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <motion.div className={className} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7 }}>{children}</motion.div>;
+}
+function Homepage() {
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
-    const move = (e: MouseEvent) => {
-      x.set(e.clientX - 14);
-      y.set(e.clientY - 14);
-      const target = e.target as HTMLElement | null;
-      setIsPointer(!!target?.closest("a, button"));
-    };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, [x, y]);
-
-  return (
-    <motion.div
-      className="pointer-events-none fixed z-[70] hidden rounded-full mix-blend-difference md:block"
-      style={{ x: smoothX, y: smoothY }}
-      animate={{ width: isPointer ? 64 : 28, height: isPointer ? 64 : 28, opacity: isPointer ? 1 : 0.9 }}
-      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-    >
-      <div
-        className={`h-full w-full rounded-full ${
-          theme === "dark"
-            ? "border border-[#e7dfd1]/35 bg-[#f3eadc]/5"
-            : "border border-black/20 bg-[#f3eee6]/70 shadow-[0_6px_20px_rgba(0,0,0,0.08)]"
-        }`}
-      />
-    </motion.div>
-  );
-}
-
-function GrainOverlay({ theme }: { theme: ThemeMode }) {
-  return (
-    <div
-      aria-hidden
-      className={`pointer-events-none fixed inset-0 z-[65] ${
-        theme === "dark"
-          ? "opacity-[0.035] bg-[radial-gradient(circle,rgba(200,180,150,0.6)_1px,transparent_1px)]"
-          : "opacity-[0.02] bg-[radial-gradient(circle,rgba(120,100,80,0.4)_1px,transparent_1px)]"
-      } [background-size:8px_8px]`}
-    />
-  );
-}
-
-function LightShadowField({ theme }: { theme: ThemeMode }) {
-  if (theme !== "light") return null;
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[1]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,0,0,0.08),transparent_50%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_60%,rgba(0,0,0,0.06),transparent_55%)]" />
-    </div>
-  );
-}
-
-function VignetteOverlay({ theme }: { theme: ThemeMode }) {
-  if (theme !== "dark") return null;
-  return <div aria-hidden className="pointer-events-none fixed inset-0 z-[2] bg-[radial-gradient(circle_at_center,transparent_38%,rgba(60,45,30,0.12))]" />;
-}
-
-function LightingOverlay({ scrollYProgress, theme }: { scrollYProgress: any; theme: ThemeMode }) {
-  const x = useTransform(scrollYProgress, [0, 1], ["10%", "90%"]);
-  if (theme !== "dark") return null;
-  return (
-    <motion.div
-      style={{ backgroundPositionX: x }}
-      className="pointer-events-none fixed inset-0 z-[3] bg-[radial-gradient(circle_at_20%_30%,rgba(255,220,180,0.08),transparent_50%)] mix-blend-soft-light"
-    />
-  );
-}
-
-function SectionLabel({ children, theme }: { children: React.ReactNode; theme: ThemeMode }) {
-  return <p className={`text-[10px] uppercase tracking-[0.38em] ${theme === "dark" ? "text-[#8c8378]" : "text-[#6b645c]"}`}>{children}</p>;
-}
-
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0 }}
-      transition={{ duration: 1.1, delay, ease: easeExpo }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function LiquidMetal({ className = "", theme }: { className?: string; theme: ThemeMode }) {
-  return (
-    <motion.div
-      className={`absolute rounded-full blur-3xl ${theme === "dark" ? "bg-[#9e7651]/12" : "bg-[#cab8a2]/30"} ${className}`}
-      animate={{ scale: [1, 1.18, 1], x: [0, 22, -10, 0], y: [0, -24, 10, 0], opacity: [0.25, 0.45, 0.3] }}
-      transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-    />
-  );
-}
-
-function MagneticButton({ children, filled = false, theme }: { children: React.ReactNode; filled?: boolean; theme: ThemeMode }) {
-  const ref = useRef<HTMLButtonElement | null>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 180, damping: 12 });
-  const sy = useSpring(my, { stiffness: 180, damping: 12 });
-
-  const onMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    mx.set(x * 0.18);
-    my.set(y * 0.18);
-  };
-
-  return (
-    <motion.button
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
-      whileTap={{ scale: 0.98 }}
-      whileHover={{ scale: 1.02 }}
-      style={{ x: sx, y: sy }}
-      className={`rounded-full px-6 py-3 text-[11px] uppercase tracking-[0.32em] transition ${
-        theme === "dark"
-          ? filled
-            ? "bg-gradient-to-b from-[#f2ede6] to-[#d6cec2] text-black shadow-[0_0_0_rgba(242,237,230,0)] hover:shadow-[0_0_24px_rgba(242,237,230,0.12)]"
-            : "border border-[#e7dfd1]/12 text-[#d6d1cb] bg-[#12110f]/45 shadow-[0_0_0_rgba(231,223,209,0)] hover:shadow-[0_0_18px_rgba(231,223,209,0.08)]"
-          : filled
-            ? "bg-gradient-to-b from-[#2a2622] to-[#171411] text-[#f3ede3] shadow-[0_10px_26px_rgba(0,0,0,0.18)]"
-            : "border border-black/10 bg-[#f3eee6] text-[#181512] shadow-[0_10px_24px_rgba(0,0,0,0.12)]"
-      }`}
-    >
-      {children}
-    </motion.button>
-  );
-}
-
-function PlaceholderBlock({ className = "", theme }: { className?: string; theme: ThemeMode }) {
-  const base = theme === "dark"
-    ? "border-white/10 bg-white/[0.03]"
-    : "border-black/10 bg-[#f3eee6] shadow-[0_20px_60px_rgba(0,0,0,0.12)]";
-  const inner = theme === "dark"
-    ? "bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01))]"
-    : "bg-[linear-gradient(135deg,rgba(255,255,255,0.45),rgba(255,255,255,0.08))]";
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      whileHover={{ y: -6, scale: 1.01 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1.1, ease: easeExpo }}
-      className={`overflow-hidden rounded-[1.5rem] border ${base} ${className}`}
-    >
-      <div className={`h-full w-full ${inner}`} />
-    </motion.div>
-  );
-}
-
-function HeroRail({ theme }: { theme: ThemeMode }) {
-  const card = theme === "dark"
-    ? "border-white/10 bg-white/[0.02]"
-    : "border-black/10 bg-[#f3eee6] shadow-[0_20px_60px_rgba(0,0,0,0.12)]";
-  const railRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({ target: railRef, offset: ["start end", "end start"] });
-  const heroY = useTransform(scrollYProgress, [0, 1], [24, -24]);
-  const detailY = useTransform(scrollYProgress, [0, 1], [16, -16]);
-
-  return (
-    <section ref={railRef}>
-     <div className="grid gap-5 md:grid-cols-12 items-start">
-        <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.985 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          whileHover={{ y: -6, scale: 1.01 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.1, ease: easeExpo }}
-          style={{ y: heroY }}
-          className={`overflow-hidden rounded-[1.5rem] border md:col-span-7 min-h-[42rem] ${card}`}
-        >
-          <img src={project1Hero} alt="Project 1 hero" className="h-full w-full object-cover transition duration-700 ease-out hover:scale-[1.04] hover:brightness-[0.92]" />
-        </motion.div>
-
-        <div className="grid gap-3 md:col-span-5">
-          {[project1Angle, project1Lifestyle, project1Detail].map((src, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40, scale: 0.985 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              whileHover={{ y: -6, scale: 1.01 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1.1, delay: index * 0.1, ease: easeExpo }}
-              style={{ y: detailY }}
-              className={`overflow-hidden rounded-[1.5rem] border min-h-[11rem] ${card}`}
-            >
-              <img src={src} alt={`Project 1 detail ${index + 1}`} className="h-full w-full object-cover transition duration-700 ease-out hover:scale-[1.04] hover:brightness-[0.92]" />
-            </motion.div>
-          ))}
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
+  return <div className="studio-home">
+    <a className="studio-skip" href="#main">Skip to content</a>
+    <header className="studio-header">
+      <a href="#" aria-label="Soap Studios home"><Wordmark /></a>
+      <button className="studio-menu-toggle" aria-expanded={menuOpen} aria-controls="studio-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
+      <nav id="studio-navigation" className={menuOpen ? "is-open" : ""} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
+        <a href="#projects">Selected work</a><a href="#studio">The studio</a><a className="studio-nav-cta" href="/enquiry.html">Enquire about availability</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section className="studio-hero" aria-labelledby="hero-title">
+        <div className="studio-hero-copy">
+          <p className="studio-eyebrow">Interior design & build · Kuala Lumpur</p>
+          <h1 id="hero-title">Fewer projects.<br /><span>Greater attention.</span></h1>
+          <div className="studio-hero-intro"><p>Residential interiors, personally led<br />by Jayden Choo, from design to build.</p><a className="studio-button" href="/enquiry.html">Enquire about availability</a></div>
+          <p className="studio-hero-signature">Soap Studios · A personal practice</p>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Lightbox({ src, onClose }: { src: string; onClose: () => void }) {
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [onClose]);
-  return (
-    <motion.div
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[999] flex items-center justify-center bg-black/90 cursor-zoom-out"
-      onClick={onClose}
-    >
-      <img src={src} alt="" className="max-h-[90vh] max-w-[90vw] rounded-xl object-contain" onClick={e => e.stopPropagation()} />
-    </motion.div>
-  );
-}
-
-function ProjectHero({ theme, src, label, onViewProject }: { theme: ThemeMode; src?: string; label?: string; onViewProject: () => void }) {
-  const imgSrc = src ?? project2Hero;
-  const imgLabel = label ?? "Alix Residence · Kuala Lumpur";
-  return (
-    <section className="px-5 pb-24 md:px-8 md:pb-32">
-      <div className="mx-auto max-w-[92rem]">
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 1.3, ease: easeExpo }}
-          className="relative overflow-hidden rounded-2xl cursor-pointer group"
-          onClick={onViewProject}
-        >
-          <img
-            src={imgSrc}
-            alt={imgLabel}
-            className="w-full h-[80vh] object-cover transition duration-700 group-hover:brightness-[0.85]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-          <div className="absolute bottom-0 left-0 p-8 md:p-12">
-            <p className="text-[10px] uppercase tracking-[0.32em] text-white/50 mb-3">{imgLabel}</p>
-            <button
-              onClick={onViewProject}
-              className="text-[11px] uppercase tracking-[0.28em] text-white/70 hover:text-white transition border-b border-white/30 hover:border-white pb-0.5"
-            >
-              View full project →
-            </button>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-function HomePage() {
-  const heroRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll();
-  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-
-  const heroScale = useTransform(heroProgress, [0, 1], [1, 1.08]);
-  const heroOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.18]);
-  const heroY = useTransform(heroProgress, [0, 1], [0, 120]);
-  const titleY = useTransform(heroProgress, [0, 1], [0, -90]);
-  const navOpacity = useTransform(scrollYProgress, [0, 0.04], [0.75, 1]);
-  const marqueeX = useSpring(useTransform(scrollYProgress, [0, 1], [0, -600]), { stiffness: 30, damping: 20 });
-
-  const [theme, setTheme] = useState<ThemeMode>("dark");
-  const [page, setPage] = useState<'home' | 'alix' | 'sunway'>('home');
-  const isDark = theme === "dark";
-
-  const pageBg = isDark
-    ? "bg-[radial-gradient(circle_at_20%_20%,rgba(120,85,60,0.18),transparent_40%),radial-gradient(circle_at_80%_30%,rgba(90,70,50,0.12),transparent_45%),linear-gradient(to_bottom,#0a0a0a,#11100e,#0c0b0a)] text-[#d6d1cb]"
-    : "bg-[linear-gradient(to_bottom,#f3ede3,#e6ddcf)] text-[#181512]";
-
-  const marqueeTone = isDark
-    ? "text-[#d6d1cb]/55 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-    : "text-[#181512]/72 drop-shadow-[0_1px_0_rgba(255,255,255,0.28)]";
-  const navText = isDark ? "text-[#d6d1cb]" : "text-[#181512]";
-  const subText = isDark ? "text-[#a8a29b]" : "text-[#3e3832]";
-  const subTextSoft = isDark ? "text-[#cfc7bc]" : "text-[#3e3832]";
-  const subTextFaint = isDark ? "text-[#8c8378]" : "text-[#6b645c]";
-  const borderTone = isDark ? "border-white/10" : "border-black/5";
-  const navButton = isDark
-    ? "border-[#e7dfd1]/12 bg-[#12110f]/55 text-[#d6d1cb] backdrop-blur-md"
-    : "border-black/10 bg-[#f3eee6] text-[#181512] shadow-[0_10px_24px_rgba(0,0,0,0.12)]";
-
-  if (page === 'alix') return <AlixResidence onBack={() => { setPage('home'); window.scrollTo(0, 0); }} />;
-  if (page === 'sunway') return <SunwayArtessa onBack={() => { setPage('home'); window.scrollTo(0, 0); }} />;
-
-  return (
-    <div className={pageBg} style={{ scrollBehavior: "smooth" }}>
-      <CursorFollower theme={theme} />
-      <GrainOverlay theme={theme} />
-      <VignetteOverlay theme={theme} />
-      <LightShadowField theme={theme} />
-      <LightingOverlay scrollYProgress={scrollYProgress} theme={theme} />
-
-      <motion.div
-        style={{ opacity: navOpacity }}
-        className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-5 text-[10px] uppercase tracking-[0.38em] md:px-8 ${navText} ${isDark ? "mix-blend-difference" : ""}`}
-      >
-        <div className="flex items-center leading-none">
-          <span className="text-[1.9rem] font-semibold tracking-[-0.09em] md:text-[2.4rem]">SOAP</span>
-          <span className={`ml-3 pt-2 text-[9px] tracking-[0.42em] ${isDark ? "text-[#b9b1a6]" : "text-[#6b645c]"}`}>STUDIOS</span>
-        </div>
-        <div className="hidden items-center gap-4 md:flex">
-          <motion.a
-            whileHover={{ y: -2 }}
-            href="#sunway-artessa"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToId("sunway-artessa");
-            }}
-          >
-            Projects
-          </motion.a>
-          <motion.a
-            whileHover={{ y: -2 }}
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToId("contact");
-            }}
-          >
-            Enquire
-          </motion.a>
-          <button
-            onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-            className={`rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.28em] transition ${navButton}`}
-          >
-            Mode
-          </button>
-        </div>
-      </motion.div>
-
-      <section ref={heroRef} className="relative h-[145vh] overflow-hidden">
-        <LiquidMetal theme={theme} className="left-[8%] top-[18%] h-56 w-56" />
-        <LiquidMetal theme={theme} className="right-[9%] top-[14%] h-80 w-80" />
-        <LiquidMetal theme={theme} className="bottom-[18%] left-[32%] h-72 w-72" />
-
-        <motion.div style={{ scale: heroScale, opacity: heroOpacity, y: heroY }} className="absolute inset-0">
-          <PlaceholderBlock theme={theme} className="h-full rounded-none border-0" />
-          <div className={`absolute inset-0 ${isDark ? "bg-[linear-gradient(to_bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.6)_40%,rgba(0,0,0,0.92))]" : "bg-[linear-gradient(to_bottom,rgba(243,237,227,0.04),rgba(243,237,227,0.16)_42%,rgba(243,237,227,0.78))]"}`} />
-        </motion.div>
-
-        <div className="relative z-10 flex h-screen items-center px-5 md:px-8">
-          <motion.div style={{ y: titleY }} className="max-w-6xl">
-            <motion.p
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: easeExpo }}
-              className={`text-[10px] uppercase tracking-[0.44em] ${subTextFaint}`}
-            >
-              Soap Studios / Kuala Lumpur
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.4, delay: 0.08, ease: easeExpo }}
-              className="mt-6 leading-none"
-            >
-              <div className="text-[4.8rem] font-semibold tracking-[-0.11em] md:text-[10.5rem] lg:text-[12.5rem]">SOAP</div>
-              <div className={`mt-3 pl-1 text-[11px] uppercase tracking-[0.58em] md:mt-4 md:text-[14px] ${isDark ? "text-[#b9b1a6]" : "text-[#3e3832]"}`}>STUDIOS</div>
-            </motion.div>
-            <motion.p
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.2, ease: easeExpo }}
-              className={`mt-6 max-w-xl text-sm leading-7 md:text-base ${subTextSoft}`}
-            >
-              A home, considered with the same care as a hotel.
-            </motion.p>
-            <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.3, ease: easeExpo }} className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToId("contact");
-                }}
-              >
-                <MagneticButton filled theme={theme}>Enquire</MagneticButton>
-              </a>
-              <a
-                href="#sunway-artessa"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToId("sunway-artessa");
-                }}
-              >
-                <MagneticButton theme={theme}>View Projects</MagneticButton>
-              </a>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        <motion.div style={{ x: marqueeX }} className={`absolute bottom-8 whitespace-nowrap text-[3.5rem] font-medium tracking-[-0.06em] md:text-[6rem] lg:text-[7rem] ${marqueeTone}`}>
-          QUIET SPACES — SOAP STUDIOS —
-        </motion.div>
+        <figure className="studio-hero-image"><img src="/media/project2-hero.jpg" alt="Sculptural lighting and a marble dining table at Alix Residence" fetchPriority="high" /><figcaption><span>Alix Residence</span><a href="#project/alix">Explore the residence</a></figcaption></figure>
       </section>
-
-      <section id="sunway-artessa" className="px-5 pt-16 pb-24 md:px-8 md:pt-20 md:pb-28">
-        <div className="mx-auto max-w-[92rem]">
-          <p className={`text-[10px] uppercase tracking-[0.4em] mb-6 ${theme === "dark" ? "text-[#8c8378]" : "text-[#6b645c]"}`}>
-            Sunway Artessa / Kuala Lumpur
-          </p>
-          <Reveal>
-            <h2 className={`mt-4 text-4xl font-semibold tracking-[-0.05em] md:text-7xl ${isDark ? "text-white" : "text-[#181512]/72 drop-shadow-[0_1px_0_rgba(255,255,255,0.28)]"}`}>
-              Interiors, considered to be lived in.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className={`mt-6 max-w-2xl text-sm leading-7 md:text-base ${subText}`}>
-              From atmosphere to function, every decision is made with care — so the space feels resolved, personal, and easy to live in.
-            </p>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <button
-              onClick={() => setPage('sunway')}
-              className={`mt-8 inline-block text-[10px] uppercase tracking-[0.38em] border-b pb-0.5 transition ${isDark ? "border-[#8c8378] text-[#8c8378] hover:text-[#d6d1cb] hover:border-[#d6d1cb]" : "border-[#6b645c] text-[#6b645c] hover:text-[#181512] hover:border-[#181512]"}`}
-            >
-              View project →
-            </button>
-          </Reveal>
+      <section className="studio-projects studio-wrap" id="projects" aria-labelledby="projects-title">
+        <div className="studio-section-heading"><div><p className="studio-eyebrow">Selected residences</p><h2 id="projects-title">Two homes. Two ways of living.</h2></div><span className="studio-section-note">Kuala Lumpur, Malaysia</span></div>
+        <div className="studio-project-grid">{projects.map((project) => <Reveal className={`studio-project studio-project-${project.id}`} key={project.id}><a href={`#project/${project.id}`} aria-label={`Explore ${project.name}`}><div className="studio-project-photo"><img src={project.image} alt={project.name === "Sunway Artessa" ? "Walnut cabinetry and marble kitchen island at Sunway Artessa" : "Warm lighting and sculptural furnishings at Alix Residence"} loading="lazy" /><span className="studio-project-open">Explore residence</span></div><div className="studio-project-title"><h3>{project.name}</h3><span>Residential</span></div><p>{project.description}</p></a><div className="studio-detail-pair">{project.details.map(detail => <figure key={detail.image}><a href={`#project/${project.id}`} aria-label={`${project.name}: ${detail.caption}`}><img src={detail.image} alt={detail.caption} loading="lazy" /></a><figcaption>{detail.caption}</figcaption></figure>)}</div></Reveal>)}</div>
+      </section>
+      <section className="studio-philosophy">
+        <div className="studio-philosophy-image"><img src="/media/project1-narrative.jpg" alt="Considered materials and interior details at Sunway Artessa" loading="lazy" /></div>
+        <Reveal className="studio-philosophy-copy"><p className="studio-eyebrow">The feeling of home</p><h2>Hotel thinking.<br /><span>Brought home.</span></h2><p>Layered light. Materials with depth. A room that works as well at the end of the day as it does at the beginning.</p><a className="studio-text-link" href="#approach">Discover our approach</a></Reveal>
+      </section>
+      <section className="studio-founder studio-wrap" id="studio">
+        <Reveal className="studio-founder-copy"><p className="studio-eyebrow">A personal practice</p><h2>Personally led.<br /><span>From first sketch to final detail.</span></h2><p>Jayden Choo leads a limited number of projects each year, staying close to the decisions that shape your home.</p><p>Your routines set the brief. Your priorities guide the investment.</p><div className="studio-founder-name">Jayden Choo<span>Founder · Soap Studios</span></div></Reveal>
+        <figure className="studio-founder-image"><img src="/media/jayden-portrait.jpg" alt="Jayden Choo, founder of Soap Studios" loading="lazy" /><figcaption>Jayden Choo · Founder</figcaption></figure>
+      </section>
+      <section className="studio-approach studio-wrap" id="approach">
+        <div className="studio-section-heading"><div><p className="studio-eyebrow">From first conversation to coming home</p><h2>A thoughtful process.<br />At your pace.</h2></div></div>
+        <div className="studio-approach-grid">
+          <Reveal><h3>First, we listen.</h3><p>We begin with how you live and what you need from your home.</p></Reveal>
+          <Reveal><h3>Then, we consider.</h3><p>Planning, materials and detailing are considered together, with lasting value in mind.</p></Reveal>
+          <Reveal><h3>Together, we shape it.</h3><p>Design and build, personally guided. Where appropriate, work can be phased, with a clear scope for each stage.</p></Reveal>
         </div>
       </section>
-
-
-      <ProjectHero theme={theme} src={project1Hero} label="Sunway Artessa · Kuala Lumpur" onViewProject={() => setPage('sunway')} />
-
-      <section className="px-5 py-20 md:px-8 md:py-28">
-        <div className="mx-auto max-w-[56rem] text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.3, ease: easeExpo }}
-            className={`text-[11px] uppercase tracking-[0.42em] ${theme === "dark" ? "text-[#8c8378]" : "text-[#6b645c]"}`}
-          >
-            Design Philosophy
-          </motion.p>
-
-          <motion.h3
-            initial={{ opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.4, ease: easeExpo }}
-            className={`mt-6 text-[2rem] leading-[1.02] font-semibold tracking-[-0.04em] md:text-[3.6rem] ${theme === "dark" ? "text-white" : "text-[#181512]"}`}
-          >
-            Hotel thinking,
-            <br className="hidden md:block" />
-            brought home.
-          </motion.h3>
-
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.5, delay: 0.16, ease: easeExpo }}
-            className={`mx-auto mt-6 max-w-xl text-sm leading-7 md:text-base ${theme === "dark" ? "text-[#a8a29b]" : "text-[#3e3832]"}`}
-          >
-            Calm, intentional, and made for living.
-          </motion.p>
-        </div>
+      <section className="studio-contact studio-wrap" id="contact">
+        <p className="studio-eyebrow">Private enquiries</p><h2>Let’s talk<br /><span>about your home.</span></h2>
+        <div className="studio-contact-bottom"><p>Share your property and plans. We’ll be in touch personally.</p><a className="studio-button" href="/enquiry.html">Enquire about availability</a></div>
+        <p className="studio-closing-signature">Fewer projects. Greater attention.</p>
       </section>
-
-      <section id="alix-residence" className="px-5 pt-16 pb-12 md:px-8 md:pt-20 md:pb-16">
-        <div className="mx-auto max-w-[92rem]">
-          <p className={`text-[10px] uppercase tracking-[0.4em] mb-6 ${theme === "dark" ? "text-[#8c8378]" : "text-[#6b645c]"}`}>
-            Alix Residence / Kuala Lumpur
-          </p>
-          <Reveal>
-            <h2 className={`mt-4 text-4xl font-semibold tracking-[-0.05em] md:text-7xl ${isDark ? "text-white" : "text-[#181512]/72 drop-shadow-[0_1px_0_rgba(255,255,255,0.28)]"}`}>
-              A home shaped by light,
-              <br className="hidden md:block" />
-              shadow, and desire.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className={`mt-6 max-w-2xl text-sm leading-7 md:text-base ${subText}`}>
-              Designed to be felt, not just seen.
-            </p>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <button
-              onClick={() => setPage('alix')}
-              className={`mt-8 inline-block text-[10px] uppercase tracking-[0.38em] border-b pb-0.5 transition ${isDark ? "border-[#8c8378] text-[#8c8378] hover:text-[#d6d1cb] hover:border-[#d6d1cb]" : "border-[#6b645c] text-[#6b645c] hover:text-[#181512] hover:border-[#181512]"}`}
-            >
-              View project →
-            </button>
-          </Reveal>
-        </div>
-      </section>
-
-      <ProjectHero theme={theme} onViewProject={() => setPage('alix')} />
-
-      <section className="px-5 py-24 md:px-8 md:py-32">
-        <div className="mx-auto max-w-[72rem] grid gap-10 md:grid-cols-12 items-center">
-          <div className="md:col-span-7">
-            <p className={`text-base md:text-lg leading-8 ${theme === "dark" ? "text-[#cfc7bc]" : "text-[#3e3832]"}`}>
-              Soap Studios is a boutique interior design practice led by Jayden Choo, working on a deliberately limited number of projects each year — residential, commercial, and hospitality.
-            </p>
-            <p className={`mt-6 text-sm md:text-base leading-8 ${theme === "dark" ? "text-[#a8a29b]" : "text-[#5a534c]"}`}>
-              Every project begins with understanding how a space is actually lived in — the routines, the rituals, the things that matter. From there, every decision is made with care: materials chosen for how they age, lighting designed for how it feels at ten in the morning and ten at night, furniture selected for comfort first.
-            </p>
-            <p className={`mt-6 text-sm md:text-base leading-8 ${theme === "dark" ? "text-[#a8a29b]" : "text-[#5a534c]"}`}>
-              The result is interiors that are calm, considered, and deeply personal — spaces that improve with living.
-            </p>
-          </div>
-
-          <div className="md:col-span-5">
-            <div className={`overflow-hidden rounded-[1.5rem] border min-h-[22rem] ${theme === "dark" ? "border-white/10 bg-white/[0.03]" : "border-black/10 bg-[#f3eee6] shadow-[0_20px_60px_rgba(0,0,0,0.12)]"}`}>
-              <img
-                src={jaydenPortrait}
-                alt="Portrait of Jayden"
-                className="h-full w-full object-cover transition duration-700 ease-out hover:scale-[1.03] hover:brightness-[0.96]"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className={`relative border-t px-5 pt-24 pb-32 md:px-8 md:pt-28 md:pb-40 ${borderTone}`}>
-        <LiquidMetal theme={theme} className="right-[10%] top-[16%] h-72 w-72" />
-        <div className="mx-auto grid max-w-[92rem] gap-14 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <SectionLabel theme={theme}>Contact</SectionLabel>
-            <Reveal>
-              <h2 className="mt-5 max-w-[90vw] md:max-w-4xl pr-4 md:pr-0 text-5xl sm:text-6xl font-semibold leading-[1] tracking-[-0.03em] md:text-7xl lg:text-8xl">Start.</h2>
-            </Reveal>
-          </div>
-          <div className="md:col-span-5 md:pt-6">
-            <Reveal delay={0.06}>
-              <p className={`max-w-md text-sm leading-7 md:text-base ${subText}`}>
-                Every project begins with a brief. Fill yours in before we meet — it takes under ten minutes and shapes everything that follows.
-              </p>
-            </Reveal>
-            <div className="mt-10 grid gap-6 max-w-md">
-  <p className={`text-[10px] uppercase tracking-[0.34em] ${isDark ? "text-[#6f6a63]" : "text-[#6b645c]"}`}>
-    We take on a limited number of projects each year.
-  </p>
-  
-  <a
-    href="/brief.html"
-    target="_blank"
-    rel="noopener noreferrer"
-    className={`inline-block w-fit rounded-full px-6 py-3 text-[11px] uppercase tracking-[0.32em] transition ${
-      isDark
-        ? "bg-gradient-to-b from-[#f2ede6] to-[#d6cec2] text-black hover:shadow-[0_0_24px_rgba(242,237,230,0.12)]"
-        : "bg-gradient-to-b from-[#2a2622] to-[#171411] text-[#f3ede3] shadow-[0_10px_26px_rgba(0,0,0,0.18)]"
-    }`}
-  >
-    Start your brief →
-  </a>
-  <p className={`text-[10px] leading-6 uppercase tracking-[0.22em] ${isDark ? "text-[#6f6a63]" : "text-[#6b645c]"}`}>
-    Or reach us directly at<br />
-    jaydenchoo.soap@gmail.com
-  </p>
-</div>
-            <div className="mt-8">
-              <p className={`text-[10px] uppercase tracking-[0.44em] ${isDark ? "text-[#6f6a63]" : "text-[#6b645c]"}`}>SOAP STUDIOS</p>
-              <p className={`mt-3 text-[10px] uppercase tracking-[0.34em] ${isDark ? "text-[#6f6a63]" : "text-[#6b645c]"}`}>
-                Kuala Lumpur / By Appointment / jaydenchoo.soap@gmail.com
-              </p>
-              <p className={`mt-3 text-[10px] uppercase tracking-[0.34em] ${isDark ? "text-[#6f6a63]" : "text-[#6b645c]"}`}>
-                @soapstudiosmy
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+    </main>
+    <footer className="studio-footer studio-wrap"><a href="#" aria-label="Soap Studios home"><Wordmark /></a><p>Kuala Lumpur<br />By appointment</p><div><a href="mailto:jaydenchoo.soap@gmail.com">jaydenchoo.soap@gmail.com</a><a href="https://www.instagram.com/soapstudiosmy/" target="_blank" rel="noopener noreferrer">Instagram · @soapstudiosmy</a></div><span>Private. Personal. Considered.</span></footer>
+  </div>;
 }
-
-export default function App() { return <HomePage />; }
+export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => { const update = () => setHash(window.location.hash); window.addEventListener("hashchange", update); return () => window.removeEventListener("hashchange", update); }, []);
+  const back = () => { window.location.hash = "projects"; requestAnimationFrame(() => document.getElementById("projects")?.scrollIntoView()); };
+  return <MotionConfig reducedMotion="user">{hash === "#project/sunway" ? <SunwayArtessa onBack={back} /> : hash === "#project/alix" ? <AlixResidence onBack={back} /> : <Homepage />}</MotionConfig>;
+}
