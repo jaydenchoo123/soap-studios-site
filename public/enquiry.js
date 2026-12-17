@@ -11,6 +11,9 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(current!==4||send
 try { await submitEnquiry(new FormData(form), enquiryConfig); form.hidden=true;document.getElementById('confirmation').hidden=false;document.querySelector('#confirmation h1').focus();window.scrollTo(0,0) }
 catch { fail('We could not confirm your enquiry was received. Please try again, or contact jaydenchoo.soap@gmail.com.'); }
 finally { sending=false;button.disabled=false;button.textContent='Request a private consultation';form.removeAttribute('aria-busy'); }});
-document.getElementById('restart').addEventListener('click',()=>{form.reset();form.hidden=false;document.getElementById('confirmation').hidden=true;show(0)});show(0);
-
-if(enquiryConfig.submissionEnabled){document.querySelector(".review").hidden=true;document.getElementById("preview-confirmation").hidden=true;}
+document.getElementById('restart').addEventListener('click',()=>{form.reset();form.hidden=false;document.getElementById('confirmation').hidden=true;show(0)});document.querySelector(".review").hidden=enquiryConfig.submissionEnabled;
+document.getElementById("preview-confirmation").hidden=enquiryConfig.submissionEnabled;
+if(enquiryConfig.submissionEnabled) document.getElementById("restart").textContent="Start another enquiry";
+document.getElementById("enquiry-loading").hidden=true;
+form.hidden=false;
+show(0);
