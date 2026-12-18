@@ -66,7 +66,7 @@ function Homepage() {
         <p className="studio-closing-signature">Fewer projects. Greater attention.</p>
       </section>
     </main>
-    <footer className="studio-footer studio-wrap"><a href="#" aria-label="Soap Studios home"><Wordmark /></a><p>Kuala Lumpur<br />By appointment</p><div><a href="mailto:jaydenchoo.soap@gmail.com">jaydenchoo.soap@gmail.com</a><a href="https://www.instagram.com/soapstudiosmy/" target="_blank" rel="noopener noreferrer">Instagram · @soapstudiosmy</a></div><span>Private. Personal. Considered.</span></footer>
+    <footer className="studio-footer studio-wrap"><a href="#" aria-label="Soap Studios home"><Wordmark /></a><p>Kuala Lumpur<br />By appointment</p><div><a href="mailto:jaydenchoo.soap@gmail.com">jaydenchoo.soap@gmail.com</a><a href="https://www.instagram.com/soapstudios.my/" target="_blank" rel="noopener noreferrer">Instagram · @soapstudios.my</a></div><span>Private. Personal. Considered.</span></footer>
   </div>;
 }
 export default function App() {
