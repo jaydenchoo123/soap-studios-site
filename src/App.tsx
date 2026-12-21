@@ -12,7 +12,7 @@ function Wordmark() {
   return <span className="studio-wordmark"><strong>SOAP</strong><span>STUDIOS</span></span>;
 }
 function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <motion.div className={className} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7 }}>{children}</motion.div>;
+  return <motion.div className={className} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7 }}>{children}</motion.div>;
 }
 function Homepage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,6 +69,16 @@ function Homepage() {
           <p style={{maxWidth:"66ch",color:"var(--muted)"}}>Our first conversation comes with no obligation. Should you decide to proceed, a professional engagement fee of <span style={{color:"var(--paper)",whiteSpace:"nowrap"}}>RM5,000</span> applies, separate from renovation and construction costs.</p>
         </aside>
       </section>
+      <section className="studio-questions studio-wrap" aria-labelledby="questions-title">
+        <p className="studio-eyebrow">Before we begin</p>
+        <h2 id="questions-title">Working with Soap Studios</h2>
+        <p className="studio-questions-intro">Residential interior design and build in Kuala Lumpur, personally led by Jayden Choo.</p>
+        <details><summary>Who will lead my project?</summary><p>Jayden Choo, founder of Soap Studios, personally leads a limited number of homes each year. You discuss the plans, finishes and site decisions directly with him, from design to build.</p></details>
+        <details><summary>Can I renovate my home in phases?</summary><p>Where the work allows, we plan the whole home together and execute it in stages. You choose what comes first, with a clear scope for each stage, so individual decisions support the overall direction.</p></details>
+        <details><summary>What is the engagement fee?</summary><p>Our first conversation comes with no obligation. If you decide to work with us, a professional engagement fee of RM5,000 applies. This is separate from renovation and construction costs and is not deducted from them.</p></details>
+        <details><summary>Do I need to know exactly what I want?</summary><p>No. Our first conversation is a chance to understand your home, routines and priorities. Share what you have in mind; we will help you work through the design direction and next steps.</p></details>
+        <a className="studio-text-link" href="/enquiry.html">Enquire about your home</a>
+      </section>
       <section className="studio-contact studio-wrap" id="contact">
         <p className="studio-eyebrow">Private enquiries</p><h2>Let’s talk<br /><span>about your home.</span></h2>
         <div className="studio-contact-bottom"><p>Share your property and plans. We’ll be in touch personally.</p><a className="studio-button" href="/enquiry.html">Enquire about availability</a></div>
@@ -79,7 +89,7 @@ function Homepage() {
   </div>;
 }
 export default function App() {
-  const [hash, setHash] = useState(window.location.hash);
+  const [hash, setHash] = useState(() => typeof window === "undefined" ? "" : window.location.hash);
   useEffect(() => { const update = () => setHash(window.location.hash); window.addEventListener("hashchange", update); return () => window.removeEventListener("hashchange", update); }, []);
   const back = () => { window.location.hash = "projects"; requestAnimationFrame(() => document.getElementById("projects")?.scrollIntoView()); };
   return <MotionConfig reducedMotion="user">{hash === "#project/sunway" ? <SunwayArtessa onBack={back} /> : hash === "#project/alix" ? <AlixResidence onBack={back} /> : <Homepage />}</MotionConfig>;
