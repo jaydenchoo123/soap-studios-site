@@ -59,6 +59,10 @@ function Homepage() {
           <Reveal><h3>Then, we consider.</h3><p>Planning, materials and detailing are considered together, with lasting value in mind.</p></Reveal>
           <Reveal><h3>Together, we shape it.</h3><p>Design and build, personally guided. Where appropriate, work can be phased, with a clear scope for each stage.</p></Reveal>
         </div>
+        <aside id="engagement" style={{borderTop:"1px solid var(--line)",marginTop:"clamp(40px,5vw,80px)",paddingTop:"30px",scrollMarginTop:"32px"}}>
+          <h3>Our Engagement</h3>
+          <p style={{maxWidth:"66ch",color:"var(--muted)"}}>Our first conversation comes with no obligation. Should you decide to proceed, a professional engagement fee of <span style={{color:"var(--paper)",whiteSpace:"nowrap"}}>RM5,000</span> applies, separate from renovation and construction costs.</p>
+        </aside>
       </section>
       <section className="studio-contact studio-wrap" id="contact">
         <p className="studio-eyebrow">Private enquiries</p><h2>Let’s talk<br /><span>about your home.</span></h2>
