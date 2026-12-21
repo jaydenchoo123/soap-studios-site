@@ -21,13 +21,32 @@ function Homepage() {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
+  const [linkError,setLinkError]=useState(false);
   return <div className="studio-home">
+    <style>{`#client-access{margin:auto;width:min(92vw,490px);padding:clamp(24px,5vw,46px);border:1px solid var(--line);background:#171614;color:var(--paper);border-radius:6px}#client-access::backdrop{background:#000b}#client-access input{display:block;width:100%;background:transparent;border-bottom:1px solid #827e76;padding:12px 0;margin:6px 0 22px;font-size:16px;color:inherit}#client-access button{cursor:pointer}.studio-header nav button,.studio-footer div button{font-size:14px!important;text-align:left}`}</style>
+    <dialog id="client-access" aria-labelledby="portal-heading" onClose={e=>{e.currentTarget.querySelector("form")?.reset();setLinkError(false)}}>
+      <button type="button" style={{float:"right",color:"inherit",fontSize:14}} onClick={()=> (document.getElementById("client-access") as HTMLDialogElement).close()}>Close</button>
+      <p className="studio-eyebrow">Client Portal</p>
+      <h2 id="portal-heading" style={{fontSize:36,margin:"28px 0 16px"}}>Welcome back.</h2>
+      <p style={{color:"var(--muted)",marginBottom:24}}>Paste the private project link we shared with you. If prompted, enter your six-digit code on the next screen.</p>
+      <form onSubmit={e=>{e.preventDefault();try{
+        const url=new URL(String(new FormData(e.currentTarget).get("invitation")).trim());
+        const id=url.searchParams.get("project")?.trim();
+        if(url.origin!=="https://soap-studios-os.jaydenchoo-soap.chatgpt.site"||url.pathname!=="/portal"||!id||id==="client-preview")throw Error();
+        window.location.assign("https://soap-studios-os.jaydenchoo-soap.chatgpt.site/portal?project="+encodeURIComponent(id));
+      }catch{setLinkError(true)}}}>
+      <label>Private project link<input name="invitation" autoComplete="off" inputMode="url" required onChange={()=>setLinkError(false)} placeholder="Paste your link here" /></label>
+      {linkError&&<p role="alert" style={{color:"#ffc6ae",marginBottom:18}}>Please use the full private project link from Soap Studios.</p>}
+      <button type="submit" className="studio-button">Open my project</button>
+      </form>
+      <p style={{fontSize:14,color:"var(--muted)",marginTop:24}}>Need your link again? Message us in your project WhatsApp group.</p>
+    </dialog>
     <a className="studio-skip" href="#main">Skip to content</a>
     <header className="studio-header">
       <a href="#" aria-label="Soap Studios home"><Wordmark /></a>
       <button className="studio-menu-toggle" aria-expanded={menuOpen} aria-controls="studio-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
       <nav id="studio-navigation" className={menuOpen ? "is-open" : ""} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
-        <a href="#projects">Selected work</a><a href="#studio">The studio</a><a href="https://soap-studios-os.jaydenchoo-soap.chatgpt.site/portal-demo" target="_blank" rel="noopener noreferrer">Client portal demo</a><a className="studio-nav-cta" href="/enquiry.html">Enquire about availability</a>
+        <a href="#projects">Selected work</a><a href="#studio">The studio</a><button type="button" style={{color:"inherit",font:"inherit",cursor:"pointer"}} onClick={()=> (document.getElementById("client-access") as HTMLDialogElement).showModal()}>Client Portal</button><a className="studio-nav-cta" href="/enquiry.html">Enquire about availability</a>
       </nav>
     </header>
     <main id="main">
@@ -70,7 +89,7 @@ function Homepage() {
         <p className="studio-closing-signature">Fewer projects. Greater attention.</p>
       </section>
     </main>
-    <footer className="studio-footer studio-wrap"><a href="#" aria-label="Soap Studios home"><Wordmark /></a><p>Kuala Lumpur<br />By appointment</p><div><a href="mailto:jaydenchoo.soap@gmail.com">jaydenchoo.soap@gmail.com</a><a href="https://www.instagram.com/soapstudios.my/" target="_blank" rel="noopener noreferrer">Instagram · @soapstudios.my</a><a href="https://soap-studios-os.jaydenchoo-soap.chatgpt.site/portal-demo" target="_blank" rel="noopener noreferrer">Client portal demo</a></div><span>Private. Personal. Considered.</span></footer>
+    <footer className="studio-footer studio-wrap"><a href="#" aria-label="Soap Studios home"><Wordmark /></a><p>Kuala Lumpur<br />By appointment</p><div><a href="mailto:jaydenchoo.soap@gmail.com">jaydenchoo.soap@gmail.com</a><a href="https://www.instagram.com/soapstudios.my/" target="_blank" rel="noopener noreferrer">Instagram · @soapstudios.my</a><button type="button" style={{color:"inherit",font:"inherit",cursor:"pointer"}} onClick={()=> (document.getElementById("client-access") as HTMLDialogElement).showModal()}>Client Portal</button></div><span>Private. Personal. Considered.</span></footer>
   </div>;
 }
 export default function App() {
