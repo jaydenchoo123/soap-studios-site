@@ -53,11 +53,16 @@ function Homepage() {
         <figure className="studio-founder-image"><img src="/media/jayden-portrait.jpg" alt="Jayden Choo, founder of Soap Studios" loading="lazy" /><figcaption>Jayden Choo · Founder</figcaption></figure>
       </section>
       <section className="studio-approach studio-wrap" id="approach">
-        <div className="studio-section-heading"><div><p className="studio-eyebrow">From first conversation to coming home</p><h2>A thoughtful process.<br />At your pace.</h2></div></div>
-        <div className="studio-approach-grid">
-          <Reveal><h3>First, we listen.</h3><p>We begin with how you live and what you need from your home.</p></Reveal>
-          <Reveal><h3>Then, we consider.</h3><p>Planning, materials and detailing are considered together, with lasting value in mind.</p></Reveal>
-          <Reveal><h3>Together, we shape it.</h3><p>Design and build, personally guided. Where appropriate, work can be phased, with a clear scope for each stage.</p></Reveal>
+        <div className="studio-section-heading"><div><p className="studio-eyebrow">Working with us</p><h2>The Soap Difference</h2></div></div>
+        <div className="soap-benefits">
+          <figure><video controls playsInline preload="none" poster="/media/difference.jpg" src="/media/difference.mp4" aria-label="The Soap Difference, a music-only film with on-screen text" /><figcaption>Studio film · 24 seconds</figcaption></figure>
+          <dl>
+            <dt>Time for your home</dt><dd>We take on a limited number of homes each year so there’s time to work through the details with you.</dd>
+            <dt>Direct access to Jayden</dt><dd>Discuss plans, finishes and site decisions directly with our founder, Jayden Choo, from the first sketch to handover.</dd>
+            <dt>Designed around your day</dt><dd>Where you make coffee, how you cook and who gathers around your table all shape the layout.</dd>
+            <dt>One plan, built in stages</dt><dd>Where the work allows, we plan the whole home together. You choose what comes first, with a clear scope for each stage.</dd>
+            <dt>Your private Client Portal</dt><dd>See site photos, approve finishes and check what you’ve paid and what’s due, all in one place.</dd>
+          </dl>
         </div>
         <aside id="engagement" style={{borderTop:"1px solid var(--line)",marginTop:"clamp(40px,5vw,80px)",paddingTop:"30px",scrollMarginTop:"32px"}}>
           <h3>Our Engagement</h3>
@@ -79,3 +84,4 @@ export default function App() {
   const back = () => { window.location.hash = "projects"; requestAnimationFrame(() => document.getElementById("projects")?.scrollIntoView()); };
   return <MotionConfig reducedMotion="user">{hash === "#project/sunway" ? <SunwayArtessa onBack={back} /> : hash === "#project/alix" ? <AlixResidence onBack={back} /> : <Homepage />}</MotionConfig>;
 }
+
