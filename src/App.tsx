@@ -27,7 +27,7 @@ function Homepage() {
       <a href="#" aria-label="Soap Studios home"><Wordmark /></a>
       <button className="studio-menu-toggle" aria-expanded={menuOpen} aria-controls="studio-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
       <nav id="studio-navigation" className={menuOpen ? "is-open" : ""} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
-        <a href="#projects">Selected work</a><a href="#studio">The studio</a><a className="studio-nav-cta" href="/enquiry.html">Enquire about availability</a>
+        <a href="#projects">Selected work</a><a href="#studio">The studio</a><a href="https://soap-studios-os.jaydenchoo-soap.chatgpt.site/portal-demo" target="_blank" rel="noopener noreferrer">Client portal demo</a><a className="studio-nav-cta" href="/enquiry.html">Enquire about availability</a>
       </nav>
     </header>
     <main id="main">
@@ -70,7 +70,7 @@ function Homepage() {
         <p className="studio-closing-signature">Fewer projects. Greater attention.</p>
       </section>
     </main>
-    <footer className="studio-footer studio-wrap"><a href="#" aria-label="Soap Studios home"><Wordmark /></a><p>Kuala Lumpur<br />By appointment</p><div><a href="mailto:jaydenchoo.soap@gmail.com">jaydenchoo.soap@gmail.com</a><a href="https://www.instagram.com/soapstudios.my/" target="_blank" rel="noopener noreferrer">Instagram · @soapstudios.my</a></div><span>Private. Personal. Considered.</span></footer>
+    <footer className="studio-footer studio-wrap"><a href="#" aria-label="Soap Studios home"><Wordmark /></a><p>Kuala Lumpur<br />By appointment</p><div><a href="mailto:jaydenchoo.soap@gmail.com">jaydenchoo.soap@gmail.com</a><a href="https://www.instagram.com/soapstudios.my/" target="_blank" rel="noopener noreferrer">Instagram · @soapstudios.my</a><a href="https://soap-studios-os.jaydenchoo-soap.chatgpt.site/portal-demo" target="_blank" rel="noopener noreferrer">Client portal demo</a></div><span>Private. Personal. Considered.</span></footer>
   </div>;
 }
 export default function App() {
