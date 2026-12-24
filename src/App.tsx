@@ -35,7 +35,7 @@ function Homepage() {
         <div className="studio-hero-copy">
           <p className="studio-eyebrow">Interior design & build · Kuala Lumpur</p>
           <h1 id="hero-title">Fewer projects.<br /><span>Greater attention.</span></h1>
-          <div className="studio-hero-intro"><p>Residential interiors, personally led<br />by Jayden Choo, from design to build.</p><a className="studio-button" href="/enquiry.html">Enquire about availability</a></div>
+          <div className="studio-hero-intro"><p>A home shaped around how you live, personally led by Jayden Choo from design to build.</p><a className="studio-button" href="/enquiry.html">Enquire about availability</a></div>
           <p className="studio-hero-signature">Soap Studios · A personal practice</p>
         </div>
         <figure className="studio-hero-image"><img src="/media/project2-hero.jpg" alt="Sculptural lighting and a marble dining table at Alix Residence" fetchPriority="high" /><figcaption><span>Alix Residence</span><a href="#project/alix">Explore the residence</a></figcaption></figure>
