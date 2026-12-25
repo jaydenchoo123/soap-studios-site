@@ -44,6 +44,19 @@ function Homepage() {
         <div className="studio-section-heading"><div><p className="studio-eyebrow">Selected residences</p><h2 id="projects-title">Two homes. Two ways of living.</h2></div><span className="studio-section-note">Kuala Lumpur, Malaysia</span></div>
         <div className="studio-project-grid">{projects.map((project) => <Reveal className={`studio-project studio-project-${project.id}`} key={project.id}><a href={`#project/${project.id}`} aria-label={`Explore ${project.name}`}><div className="studio-project-photo"><img src={project.image} alt={project.name === "Sunway Artessa" ? "Walnut cabinetry and marble kitchen island at Sunway Artessa" : "Warm lighting and sculptural furnishings at Alix Residence"} loading="lazy" /><span className="studio-project-open">Explore residence</span></div><div className="studio-project-title"><h3>{project.name}</h3><span>Residential</span></div><p>{project.description}</p></a><div className="studio-detail-pair">{project.details.map(detail => <figure key={detail.image}><a href={`#project/${project.id}`} aria-label={`${project.name}: ${detail.caption}`}><img src={detail.image} alt={detail.caption} loading="lazy" /></a><figcaption>{detail.caption}</figcaption></figure>)}</div></Reveal>)}</div>
       </section>
+      <section className="studio-wrap" id="client-words" aria-labelledby="client-words-title" style={{ paddingTop: "clamp(48px,7vw,100px)", paddingBottom: "clamp(64px,8vw,120px)", borderTop: "1px solid var(--line)" }}>
+        <Reveal>
+          <p className="studio-eyebrow">Client words</p>
+          <h2 id="client-words-title" style={{ marginTop: "22px", maxWidth: "14ch" }}>A home that feels like them.</h2>
+          <figure style={{ maxWidth: "900px", marginTop: "clamp(32px,5vw,60px)" }}>
+            <blockquote style={{ margin: 0 }}>
+              <p style={{ fontSize: "clamp(25px,3.2vw,44px)", lineHeight: 1.35, letterSpacing: "-.025em" }}>“He listened, understood, and offered suggestions that genuinely reflected who we are.”</p>
+              <p style={{ marginTop: "28px", maxWidth: "65ch", color: "var(--muted)", fontSize: "clamp(16px,1.5vw,20px)", lineHeight: 1.8 }}>“Renovation can be an incredibly stressful process, but having Jayden there throughout the journey made everything feel a little easier and much more manageable.”</p>
+            </blockquote>
+            <figcaption style={{ marginTop: "28px", fontSize: "14px", color: "var(--muted)" }}>— Soap Studios homeowner<span style={{ display: "block", marginTop: "6px" }}>Excerpt from a Google review</span></figcaption>
+          </figure>
+        </Reveal>
+      </section>
       <section className="studio-philosophy">
         <div className="studio-philosophy-image"><img src="/media/project1-narrative.jpg" alt="Considered materials and interior details at Sunway Artessa" loading="lazy" /></div>
         <Reveal className="studio-philosophy-copy"><p className="studio-eyebrow">The feeling of home</p><h2>Hotel thinking.<br /><span>Brought home.</span></h2><p>Layered light. Materials with depth. A room that works as well at the end of the day as it does at the beginning.</p><a className="studio-text-link" href="#approach">Discover our approach</a></Reveal>
