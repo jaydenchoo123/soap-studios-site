@@ -53,12 +53,13 @@ function Homepage() {
               <p style={{ fontSize: "clamp(25px,3.2vw,44px)", lineHeight: 1.35, letterSpacing: "-.025em" }}>“He listened, understood, and offered suggestions that genuinely reflected who we are.”</p>
               <p style={{ marginTop: "28px", maxWidth: "65ch", color: "var(--muted)", fontSize: "clamp(16px,1.5vw,20px)", lineHeight: 1.8 }}>“Renovation can be an incredibly stressful process, but having Jayden there throughout the journey made everything feel a little easier and much more manageable.”</p>
             </blockquote>
-            <figcaption style={{ marginTop: "28px", fontSize: "14px", color: "var(--muted)" }}>— Soap Studios homeowner<span style={{ display: "block", marginTop: "6px" }}>Excerpt from a Google review</span></figcaption>
+            <figcaption style={{ marginTop: "28px", fontSize: "14px", color: "var(--muted)" }}>— Evelyn Ng · Alix Residence<span style={{ display: "block", marginTop: "6px" }}>Excerpt from a Google review</span></figcaption>
           </figure>
+          <a className="studio-text-link" href="https://maps.app.goo.gl/oX8xFvooApEigz1s7" target="_blank" rel="noopener noreferrer">Read the full Google review</a>
         </Reveal>
       </section>
       <section className="studio-philosophy">
-        <div className="studio-philosophy-image"><img src="/media/project1-narrative.jpg" alt="Considered materials and interior details at Sunway Artessa" loading="lazy" /></div>
+        <figure className="studio-philosophy-image" style={{ position: "relative" }}><img src="/media/project2-narrative.png" alt="Interior details at Alix Residence, the home of reviewer Evelyn Ng" loading="lazy" /><figcaption style={{ position: "absolute", bottom: "24px", left: "6%", padding: "6px 12px", background: "#11110fcc", color: "var(--paper)", fontSize: "14px" }}>Alix Residence</figcaption></figure>
         <Reveal className="studio-philosophy-copy"><p className="studio-eyebrow">The feeling of home</p><h2>Hotel thinking.<br /><span>Brought home.</span></h2><p>Layered light. Materials with depth. A room that works as well at the end of the day as it does at the beginning.</p><a className="studio-text-link" href="#approach">Discover our approach</a></Reveal>
       </section>
       <section className="studio-founder studio-wrap" id="studio">
